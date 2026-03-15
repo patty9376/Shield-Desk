@@ -1,0 +1,46 @@
+# ── Shield Desk Dependencies ──────────────────────────────────────────────────
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# GPU acceleration (optional, ~3x faster inference):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+
+# ── Core runtime ──────────────────────────────────────────────────────────────
+Pillow>=10.0.0          # Image handling
+mss>=9.0.1              # Fast cross-platform screen capture
+psutil>=5.9.0           # Process management & PID lookup
+numpy>=1.24.0           # Array ops for image preprocessing
+
+# ── AI Vision ─────────────────────────────────────────────────────────────────
+# CLIP (default, recommended – ~600 MB, fast, no API key)
+transformers>=4.40.0
+torch>=2.2.0            # CPU-only is fine; remove for GPU build (see above)
+
+# Moondream2 extras (only needed if using moondream backend)
+einops>=0.7.0           # Required by Moondream2
+timm>=0.9.0             # Required by Moondream2
+
+# Moondream 2025-01-09 revision needs pyvips (optional)
+# pip install pyvips-binary pyvips
+# Or use revision 2024-08-26 which doesn't need pyvips
+
+# ── GUI ───────────────────────────────────────────────────────────────────────
+# tkinter ships with Python on Windows/macOS.
+# On Linux:  sudo apt install python3-tk
+customtkinter>=5.2.0    # Modern tkinter widgets (graceful fallback to plain tkinter)
+
+# ── Audio ─────────────────────────────────────────────────────────────────────
+pygame>=2.5.0           # Cross-platform audio playback
+
+# ── Window management ─────────────────────────────────────────────────────────
+pygetwindow>=0.0.9      # Window title enumeration (Windows-primary)
+# On Linux, install system packages instead:
+#   sudo apt install xdotool wmctrl
+
+# ── Database ──────────────────────────────────────────────────────────────────
+# sqlite3 is built into Python's standard library – no pip install needed
+
+# ── Optional: macOS window management ─────────────────────────────────────────
+# pyobjc-framework-AppKit  # Uncomment on macOS for native window management
